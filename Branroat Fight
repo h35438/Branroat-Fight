@@ -1,0 +1,166 @@
+StarterGui
+ └─ BranroatFightUI (ScreenGui)
+     └─ MainFrame (Frame) -- fills the screen
+         ├─ TopBar (Frame) -- shows money, speed, luck, wins
+         ├─ MenuPanel (Frame) -- buttons for all systems
+         ├─ ContentPanel (Frame) -- main display area for panels
+         │
+         ├─ LuckyBlockPanel (Frame)
+         ├─ FusionPanel (Frame)
+         ├─ MutationPanel (Frame)
+         ├─ PvPPanel (Frame)
+         ├─ TournamentPanel (Frame)
+         ├─ FightRequestPanel (Frame)
+         ├─ ShopPanel (Frame)
+         ├─ AdminPanel (Frame)
+         ├─ ChatPanel (Frame)
+         ├─ LeaderboardPanel (Frame)
+         ├─ StatsPanel (Frame)
+         ├─ OGPanel (Frame)
+         ├─ EventPanel (Frame)
+         ├─ ConsolePanel (Frame)
+         │
+         └─ MainScript (LocalScript)
+-- Branroat Fight ONE UI Master Script
+local player = game.Players.LocalPlayer
+local gui = script.Parent
+local main = gui.MainFrame
+
+-- Panels table
+local Panels = {
+    LuckyBlock = main.LuckyBlockPanel,
+    Fusion = main.FusionPanel,
+    Mutation = main.MutationPanel,
+    PvP = main.PvPPanel,
+    Tournament = main.TournamentPanel,
+    FightRequest = main.FightRequestPanel,
+    Shop = main.ShopPanel,
+    Admin = main.AdminPanel,
+    Chat = main.ChatPanel,
+    Leaderboard = main.LeaderboardPanel,
+    Stats = main.StatsPanel,
+    OG = main.OGPanel,
+    Event = main.EventPanel,
+    Console = main.ConsolePanel
+}
+
+-- Hide all panels
+local function HideAll()
+    for _,p in pairs(Panels) do
+        p.Visible = false
+    end
+end
+
+-- Show one panel
+local function Show(panel)
+    HideAll()
+    Panels[panel].Visible = true
+end
+
+-- ======================
+-- PLAYER DATA
+-- ======================
+local Data = {
+    Money = 0,
+    Speed = 1,
+    Luck = 1,
+    Wins = 0,
+    Branrots = {},
+    IsAdmin = false,
+    IsMainAdmin = false
+}
+
+-- ======================
+-- GAME SYSTEMS
+-- ======================
+
+local Game = {}
+
+-- Lucky Block Roll
+function Game.RollLuckyBlock()
+    local roll = math.random(1,100000)
+    if roll <= 60000 then return "Common"
+    elseif roll <= 85000 then return "Uncommon"
+    elseif roll <= 95000 then return "Rare"
+    elseif roll <= 98500 then return "Legendary"
+    elseif roll <= 99500 then return "Mythical"
+    elseif roll <= 99800 then return "Secret"
+    elseif roll <= 99900 then return "Celestial"
+    elseif roll <= 99990 then return "Divine"
+    elseif roll <= 99998 then return "Unstable"
+    else return "OG" end
+end
+
+function Game.AddMoney(x)
+    Data.Money += x
+end
+
+function Game.AddWin()
+    Data.Wins += 1
+end
+
+function Game.Fuse(a,b,c)
+    return "FusionPower"
+end
+
+function Game.Mutate()
+    return "MutationPower"
+end
+
+-- PvP system
+local FightRequests = {}
+function Game.RequestFight(target)
+    print("Fight request sent to "..target.Name)
+end
+function Game.StartFight(p1,p2)
+    print("Fight started between "..p1.Name.." and "..p2.Name)
+end
+
+-- Tournament
+local Tournament = {Queue = {}, Active = false}
+function Tournament.Join()
+    table.insert(Tournament.Queue, player)
+    print("Joined tournament queue")
+end
+function Tournament.Start()
+    Tournament.Active = true
+    print("Tournament started")
+end
+
+-- ======================
+-- MENU BUTTONS
+-- ======================
+local Menu = main.MenuPanel
+local function MakeBtn(name,order)
+    local b = Instance.new("TextButton", Menu)
+    b.Size = UDim2.fromScale(1,0.06)
+    b.LayoutOrder = order
+    b.Text = name
+    b.Font = Enum.Font.GothamBold
+    b.TextScaled = true
+    b.BackgroundColor3 = Color3.fromRGB(25,25,35)
+    b.TextColor3 = Color3.fromRGB(255,255,255)
+    return b
+end
+
+-- Create buttons for all panels
+MakeBtn("🎁 Lucky Block",1).MouseButton1Click:Connect(function() Show("LuckyBlock") end)
+MakeBtn("🧬 Fusion",2).MouseButton1Click:Connect(function() Show("Fusion") end)
+MakeBtn("🧪 Mutation",3).MouseButton1Click:Connect(function() Show("Mutation") end)
+MakeBtn("⚔️ PvP",4).MouseButton1Click:Connect(function() Show("PvP") end)
+MakeBtn("🏆 Tournament",5).MouseButton1Click:Connect(function() Show("Tournament") end)
+MakeBtn("🤝 Fight Request",6).MouseButton1Click:Connect(function() Show("FightRequest") end)
+MakeBtn("🛒 Shop",7).MouseButton1Click:Connect(function() Show("Shop") end)
+MakeBtn("📊 Stats",8).MouseButton1Click:Connect(function() Show("Stats") end)
+MakeBtn("🏅 Leaderboard",9).MouseButton1Click:Connect(function() Show("Leaderboard") end)
+MakeBtn("💬 Chat",10).MouseButton1Click:Connect(function() Show("Chat") end)
+MakeBtn("🎉 Events",11).MouseButton1Click:Connect(function() Show("Event") end)
+MakeBtn("👑 Admin",12).MouseButton1Click:Connect(function() Show("Admin") end)
+MakeBtn("🧠 Console",13).MouseButton1Click:Connect(function() Show("Console") end)
+MakeBtn("👑 OG Control",14).MouseButton1Click:Connect(function() Show("OG") end)
+
+-- ======================
+-- DEFAULT
+-- ======================
+HideAll()
+Show("LuckyBlock")
